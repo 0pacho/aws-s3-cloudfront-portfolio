@@ -1,0 +1,23 @@
+
+name: Check Portfolio HTML
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-html:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Check HTML file
+        run: |
+          test -s index.html
+          grep -qi "<html" index.html
+          grep -qi "</html>" index.html
+          echo "HTML file check passed!"
